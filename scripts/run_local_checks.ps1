@@ -143,7 +143,8 @@ if (-not $SkipBuild) {
         # Visual Studio 2022 ships a copy of vcpkg.
         $vswhere = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio\Installer\vswhere.exe"
         if (Test-Path $vswhere) {
-            $vs = & $vswhere -latest -property installationPath
+            # -products * also finds "Build Tools for Visual Studio 2022", not only the full IDE.
+            $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
             $candidate = Join-Path $vs "VC\vcpkg"
             if (Test-Path (Join-Path $candidate "scripts\buildsystems\vcpkg.cmake")) { $VcpkgRoot = $candidate }
         }

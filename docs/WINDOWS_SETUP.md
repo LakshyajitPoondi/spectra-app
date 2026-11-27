@@ -8,7 +8,7 @@ test and benchmark on your GPU, and writes one report file.
 
 | What | Why | Where |
 |---|---|---|
-| **Visual Studio 2022** (Community is fine) with the workload **"Desktop development with C++"** | MSVC compiler, CMake, and a bundled copy of vcpkg | https://visualstudio.microsoft.com/ |
+| **Visual Studio 2022** (Community is fine) **or "Build Tools for Visual Studio 2022"**, with the workload **"Desktop development with C++"** (keep "C++ CMake tools for Windows" and "vcpkg package manager" ticked) | MSVC compiler, CMake, and a bundled copy of vcpkg. VS Code is a different product and does not provide these; Build Tools gives you the compiler without the Visual Studio editor | https://visualstudio.microsoft.com/ (Build Tools: under "Tools for Visual Studio") |
 | **Git for Windows** | cloning; the build also fetches LibRaw 0.22.0 with it | https://git-scm.com/ |
 | **Current Intel Arc graphics driver** | provides the Vulkan runtime for the Arc 140T | Intel Driver & Support Assistant |
 | **Python 3.8+** | downloads the public RAW samples, and Qt when you pass `-InstallQt` | https://www.python.org/ (tick "Add python.exe to PATH") |
